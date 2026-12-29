@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  mount Resque::Server.new, at: '/admin/resque', as: 'resque_web'
+  mount AdminAuthentication.wrap(Resque::Server.new), at: '/admin/resque', as: 'resque_web'
   mount RailsAdmin::Engine => '/admin', as: 'rails_admin'
 
   devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
